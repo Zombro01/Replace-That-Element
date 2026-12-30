@@ -1,0 +1,38 @@
+{
+    "manifest_version" : "3",
+    "name" : "ReplaceThatPhoto",
+    "homepage_url" : "https://github.com/Zombro01/Replace-That-Element",
+    "version" : "1.0",
+
+    "description" : "Lets you select photo elements and replace them with another photo of your choosing!",
+
+    "icons" : {
+        "48" : "rte-48.png",
+        "96" : "rte-96.png"
+    },
+
+    "browser_specific_settings": {
+        "gecko": {
+            "id": "ReplaceThatPhoto@mozilla.org",
+            "data_collection_permissions": {
+                "required": ["none"]
+            }
+        }
+    },
+
+    "permissions" : [
+        "activeTab",
+        "storage"
+    ],
+
+    "content_scripts" : [
+        {
+            "matches" : ["<all_urls>"],
+            "js" : ["content.js"]
+        }
+    ],
+
+    "background" : {
+        "scripts" : ["background.js"]
+    }
+}
