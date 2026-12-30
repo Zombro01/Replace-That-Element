@@ -4,10 +4,10 @@ Lets you enter photo URL's and replace them with other photo URL's of your choos
 I'm making this extention because somtimes i just dont feel like seeing a logo on a site, or somones profile picture could turn some heads! so to remove that akwardness, I made Replace Those Photos!
 
 - [x] some working img replacement
-- [] way to add links to be replaced
-- [] way to remove links from being replaced
-- [] a gui of some sort
-- [] optimization
+- [ ] way to add links to be replaced
+- [ ] way to remove links from being replaced
+- [ ] a gui of some sort
+- [ ] optimization
 
 ## AI USAGE
 
