@@ -1,6 +1,12 @@
 console.log("loaded RTP")
 let kr = false
 
+// setup storage!
+if (chrome.storage.local.get()) {
+    await chrome.storage.local.set(["https://github.com/Zombro01/Replace-That-Element/raw/main/media/google.gif", ""]);
+}
+
+
 let replacement = {
     "media/scary-dog.jpg" : "https://community-images.youtooz.com/community-production-images-original/bg:fff,f:jpg,fit:cover,h:600,q:60,w:600!72a8/artist-design/13/e4ce7efefb2dac6d",
     "media/window-dog.jpg" : "media/rat.gif",

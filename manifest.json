@@ -30,7 +30,7 @@
     ],
 
     "permissions": [
-      "activeTab", "scripting", "storage", "tabs", "webNavigation"
+        "activeTab", "scripting", "storage", "tabs", "webNavigation"
     ],
 
     "action" : {
