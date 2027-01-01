@@ -1,41 +1,48 @@
 console.log("loaded RTP")
-let kr = false
 
-// setup storage!
-if (chrome.storage.local.get()) {
-    await chrome.storage.local.set(["https://github.com/Zombro01/Replace-That-Element/raw/main/media/google.gif", ""]);
+
+async function init() {
+    // setup storage!
+    data = await chrome.storage.local.get(["enabled", "links"]);
+
+    if (data.enabled === undefined) {
+        await chrome.storage.local.set({
+            "enabled" : true,
+            "links" : {"*" : "https://github.com/Zombro01/Replace-That-Element/blob/main/media/example.png?raw=true"}
+        }
+        );
+        
+    }
+    data = await chrome.storage.local.get(["enabled", "links"]);
+    loop();
 }
 
 
-let replacement = {
-    "media/scary-dog.jpg" : "https://community-images.youtooz.com/community-production-images-original/bg:fff,f:jpg,fit:cover,h:600,q:60,w:600!72a8/artist-design/13/e4ce7efefb2dac6d",
-    "media/window-dog.jpg" : "media/rat.gif",
-    "*" : "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT2qDH8NxSospy1Gx6LPBZpxogR0FEGGLaru4gcxYcHCQ&s=10"
-    };
-
-
-
 function loop() {
+    
+    if (!data.enabled) {
+
+        setTimeout(loop, 5000)
+        return;
+    }
+
     let nominal = document.images; // get all images
 
     for (const x of nominal) { // loop through all images
         src = x.getAttribute("src");
 
-        console.log(src + "  |  " + replacement[src]);
-        if (replacement[src] && replacement[src] !== src``) {
+        console.log(src + "  |  " + data.links[src]);
+        if (data.links[src] && data.links[src] !== src``) {
             x.removeAttribute("srcset");
-            x.src = replacement[src];
-        } else if (replacement["*"] && x.src)
+            x.src = data.links[src];
+        } else if (data.links["*"] && x.src)
             x.removeAttribute("srcset");
-            x.src = replacement["*"];
+            x.src = data.links["*"];
     }
 
-    if (kr) {
-        kr = false;
-        return
-    }
-    setTimeout(loop, 30);
+    setTimeout(loop, 333);
     
 }
 
-loop();
+
+init();
